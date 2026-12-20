@@ -284,7 +284,7 @@ button.irow:hover { background: var(--raise); }
   #tabbar button { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 0 6px; color: var(--mute); font-size: 11px; font-weight: 650; }
   #tabbar button svg { width: 22px; height: 22px; }
   #tabbar button.on { color: var(--acc); }
-  #legend { left: 8px; top: 6px; font-size: 11.5px; max-width: calc(100% - 70px); }
+  #legend { left: 8px; top: 6px; font-size: 11.5px; max-width: calc(100% - 100px); }
   .lsym { display: none; }
   .lvol { display: none; }
   #plegends { font-size: 11px; }
