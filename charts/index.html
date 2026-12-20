@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wickline Charts</title>
+<meta name="description" content="Free charting app with candlesticks, indicators, drawing tools, a live watchlist and price alerts for crypto, stocks and forex.">
+<meta name="theme-color" content="#1b1220">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wickline">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script>
+  (function () {
+    try {
+      var s = JSON.parse(localStorage.getItem('wl.settings') || '{}'), t = s.theme;
+      if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) { /* default theme */ }
+  })();
+</script>
+</head>
+<body data-view="chart">
+<header id="top">
+  <span class="brand" data-ic="logo" aria-hidden="true"></span>
+  <button id="symbtn" class="sym" aria-label="Change symbol"><span class="symtxt"><b id="symname">BTC/USD</b><small id="symex">Coinbase</small></span><span class="chev" data-ic="chev"></span></button>
+  <div id="pricebox"><b id="last">—</b><span id="chg"></span><i id="live"></i></div>
+  <div id="tfbar" class="seg" role="group" aria-label="Timeframe"></div>
+  <div class="hgroup">
+    <button id="typebtn" class="ib" data-ic="candles" title="Chart type" aria-label="Chart type"></button>
+    <button id="indbtn" class="tb" data-ic="wave" title="Indicators" aria-label="Indicators"><span>Indicators</span></button>
+    <button id="alertbtn" class="tb" data-ic="bell" title="New price alert" aria-label="New price alert"><span>Alert</span></button>
+    <button id="drawbtn" class="ib mob" data-ic="pencil" title="Drawing tools" aria-label="Drawing tools"></button>
+  </div>
+  <div class="hright">
+    <button id="searchbtn" class="ib mob" data-ic="search" aria-label="Search symbols"></button>
+    <button id="shotbtn" class="ib desk" data-ic="camera" title="Save a screenshot" aria-label="Save a screenshot"></button>
+    <button id="setbtn" class="ib" data-ic="sliders" title="Settings" aria-label="Settings"></button>
+    <button id="sidebtn" class="ib desk" data-ic="side" title="Show or hide the watchlist" aria-label="Show or hide the watchlist"></button>
+  </div>
+</header>
+<div id="main">
+  <nav id="tools" aria-label="Drawing tools"></nav>
+  <section id="chartwrap" aria-label="Price chart">
+    <div id="chart"></div>
+    <div id="legend"></div>
+    <div id="plegends"></div>
+    <div id="selbar" hidden></div>
+    <div id="scalebar"><button data-s="auto" title="Reset the view">Auto</button><button data-s="log" title="Logarithmic scale">Log</button><button data-s="pct" title="Percent scale">%</button></div>
+    <button id="rtbtn" hidden title="Go to the latest bar">Latest ›</button>
+    <div id="overlay" hidden></div>
+  </section>
+  <aside id="side">
+    <div class="tabs" role="tablist"><button data-tab="watch" class="on" role="tab">Watchlist</button><button data-tab="alerts" role="tab">Alerts <span class="acount" hidden></span></button></div>
+    <div id="watch" class="panel"><div class="ptop"><button id="addwatch" class="tb" data-ic="plus"><span>Add symbol</span></button></div><div id="watchlist"></div></div>
+    <div id="alerts" class="panel" hidden><div class="ptop"><button id="newalert" class="tb" data-ic="bell"><span>New alert</span></button></div><div id="alertlist"></div><p class="fine pad">Alerts fire while Wickline is open on this device.</p></div>
+  </aside>
+</div>
+<nav id="tabbar" aria-label="Sections">
+  <button data-v="watch" data-ic="list"><span>Watchlist</span></button>
+  <button data-v="chart" class="on" data-ic="chart"><span>Chart</span></button>
+  <button data-v="alerts" data-ic="bell"><span>Alerts <span class="acount" hidden></span></span></button>
+</nav>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modaltitle"><div class="sheet"><header><h2 id="modaltitle"></h2><button id="modalclose" class="ib" data-ic="x" aria-label="Close"></button></header><div class="body" id="modalbody"></div></div></div>
+<div id="menu" hidden role="menu"></div>
+<div id="toasts" aria-live="polite"></div>
+<script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script src="js/core.js"></script>
+<script src="js/data.js"></script>
+<script src="js/indicators.js"></script>
+<script src="js/drawings.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
