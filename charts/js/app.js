@@ -627,7 +627,7 @@
       else { cls = 'delay'; txt = 'Delayed'; }
     } else {
       const live = recent && WL.streams.live(S.sym.src);
-      cls = live ? 'on' : 'delay'; txt = live ? 'Live' : S.bars.length ? 'Reconnecting' : 'Connecting';
+      cls = live ? 'on' : 'delay'; txt = live ? 'Live' : S.lastTick ? 'Reconnecting' : 'Connecting';
     }
     b.className = cls; b.textContent = txt;
   }
