@@ -1,6 +1,6 @@
 /* Wickline Charts service worker: keeps the app itself available offline.
    Market data is never cached here; it always comes straight from the exchanges. */
-const CACHE = 'wickline-v1';
+const CACHE = 'wickline-v2';
 const SHELL = [
   './', './index.html', './styles.css', './manifest.webmanifest',
   './js/core.js', './js/data.js', './js/indicators.js', './js/drawings.js', './js/app.js',

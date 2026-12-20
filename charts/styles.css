@@ -58,8 +58,21 @@ svg.logo { width: 28px; height: 28px; stroke: none; display: block; }
 .seg button.on { background: var(--raise); color: var(--ink); }
 .seg.wide { background: var(--bg); border: 1px solid var(--line); }
 .seg.wide button { flex: 1; height: 38px; }
-.hgroup, .hright { display: flex; align-items: center; gap: 2px; }
+.hgroup, .hright { display: flex; align-items: center; gap: 2px; flex: none; }
 .hright { margin-left: auto; }
+.brand, .sym, #pricebox { flex: none; }
+#tfbar { flex: 0 1 auto; overflow-x: auto; scrollbar-width: none; }
+#tfbar::-webkit-scrollbar { display: none; }
+@media (max-width: 1220px) {
+  .hgroup .tb { width: 38px; padding: 0; justify-content: center; }
+  .hgroup .tb span { display: none; }
+  #live { font-size: 0; gap: 0; }
+}
+@media (max-width: 1040px) {
+  #symex { display: none; }
+  #side { width: 272px; }
+  #tfbar button { padding: 0 7px; }
+}
 .ib { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 9px; color: var(--mute); flex: none; }
 .tb { height: 38px; display: inline-flex; align-items: center; gap: 6px; padding: 0 10px; border-radius: 9px; color: var(--mute); font-weight: 650; white-space: nowrap; }
 .ib:hover, .tb:hover { background: var(--raise); color: var(--ink); }
@@ -240,7 +253,7 @@ button.irow:hover { background: var(--raise); }
   #symbtn { grid-area: sym; padding: 0 6px; }
   .symtxt { flex-direction: column; gap: 0; align-items: flex-start; }
   #symname { font-size: 16px; line-height: 1.15; }
-  #symex { font-size: 11px; line-height: 1.2; }
+  #symex { display: inline; font-size: 11px; line-height: 1.2; }
   #pricebox { grid-area: price; display: grid; grid-template-columns: max-content max-content; justify-content: start; align-items: center; column-gap: 6px; padding: 0 2px; }
   #last { font-size: 16px; grid-column: 1 / -1; line-height: 1.2; }
   #chg { font-size: 12px; }
